@@ -4,10 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Form Validation</title>
+
+    <link type="text/css" rel="stylesheet" href="src/lightgallery-bundle.css" />
+     <link rel="stylesheet" href="PROJECT/css/lightgallery-bundle.min.css">
     <link rel="stylesheet" type="text\css" href="form.css">
 </head>
 <body>
 <form >
+    <div id="lightgallery">
+    <a href="img/img1.jpg" data-lg-size="1600-2400">
+        <img alt="img1" src="PROJECT/lgThumbnail.jpg" />
+    </a>
+    <a href="img/img2.jpg" data-lg-size="1024-800">
+        <img alt="img2" src="PROJECT/lightGallery.jpg" />
+    </a>
+    
+</div>
+
     <div class="form wrap">
         <label for="FullName"> FullName</label>
         <input type="text" name=" FullName" id="FullName" placeholder="FullName" required >
@@ -32,6 +45,73 @@
         <label for="Address">Address</label>
         <input type="Address" name="Address" id="Address" placeholder="Address"></label>
     </div>
+    <div id="lightgallery">
+    <a href="image1.jpg">
+        <img src="thumb1.jpg" />
+    </a>
+
+    <a href="image2.jpg">
+        <img src="thumb2.jpg" />
+    </a>
+</div>
 </form>
+
+   <!-- lightgallery -->
+<script src="PROJECT/lightgallery.umd.js"></script>
+
+<!-- plugins -->
+<script src="js/plugins/lg-thumbnail.umd.js"></script>
+<script src="js/plugins/lg-zoom.umd.js"></script>
+
+<script>
+lightGallery(document.getElementById('lightgallery'), {
+    plugins: [lgZoom, lgThumbnail],
+    licenseKey: '0000-0000-000-0000',
+    speed: 500
+});
+</script>
+
+
+<script>
+$('.multiple-items').slick({
+  infinite: true,
+  slidesToShow: 3,
+  slidesToScroll: 3
+});
+
+$('.responsive').slick({
+  dots: true,
+  infinite: false,
+  speed: 300,
+  slidesToShow: 4,
+  slidesToScroll: 4,
+  responsive: [
+    {
+      breakpoint: 1024,
+      settings: {
+        slidesToShow: 3,
+        slidesToScroll: 3,
+        infinite: true,
+        dots: true
+      }
+    },
+    {
+      breakpoint: 600,
+      settings: {
+        slidesToShow: 2,
+        slidesToScroll: 2
+      }
+    },
+    {
+      breakpoint: 480,
+      settings: {
+        slidesToShow: 1,
+        slidesToScroll: 1
+      }
+    }
+  ]
+});
+</script>
+
 </body>
 </html>

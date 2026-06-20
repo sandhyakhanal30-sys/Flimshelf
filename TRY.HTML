@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FilmShelf Login</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background-color: #eef7ff;
+            margin: 0;
+        }
+
+        h1{
+            text-align: center;
+            color: #1f4e79;
+            margin-top: 30px;
+        }
+
+        .section{
+            width: 80%;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px lightgray;
+        }
+
+        h2{
+            text-align: center;
+            color: #1f4e79;
+        }
+
+        input{
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+
+        button{
+            width: 100%;
+            padding: 10px;
+            background: #87CEEB;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .error{
+            color: red;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Login to FilmShelf</h1>
+
+<!-- LOGIN -->
+<div class="section">
+
+    <h2>Login</h2>
+
+    <form onsubmit="return loginUser()">
+
+        <label>Username</label>
+        <input type="text" required>
+
+        <label>Password</label>
+        <input type="password" id="loginPassword" required>
+
+        <p id="loginError" class="error"></p>
+
+        <button type="submit">Login</button>
+
+    </form>
+
+</div>
+
+<!-- REGISTER -->
+<div class="section">
+
+    <h2>Registration</h2>
+
+    <form onsubmit="return registerUser()">
+
+        <label>Name</label>
+        <input type="text" required>
+
+        <label>Email</label>
+        <input type="email" required>
+
+        <label>Username</label>
+        <input type="text" required>
+
+        <label>Password</label>
+        <input type="password" id="registerPassword" required>
+
+        <p id="registerError" class="error"></p>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+</div>
+
+<script>
+
+function isValidPassword(p){
+    let special = /[!@#$%^&*(),.?":{}|<>]/;
+    return p.length >= 6 && special.test(p);
+}
+
+function loginUser(){
+
+    let p = document.getElementById("loginPassword").value;
+    let err = document.getElementById("loginError");
+
+    if(!isValidPassword(p)){
+        err.innerHTML = "Password must be 6+ chars and include 1 special character";
+        return false;
+    }
+
+    alert("Login Successful!");
+    window.location.href = "home.html";
+    return false;
+}
+
+function registerUser(){
+
+    let p = document.getElementById("registerPassword").value;
+    let err = document.getElementById("registerError");
+
+    if(!isValidPassword(p)){
+        err.innerHTML = "Password must be 6+ chars and include 1 special character";
+        return false;
+    }
+
+    alert("Registration Successful!");
+    return false;
+}
+
+</script>
+
+</body>
+</html>
